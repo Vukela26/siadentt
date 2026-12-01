@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIADENT | Stomatološka ordinacija u Rumi | Dr Ivana Marić</title>
+  <meta name="description" content="Stomatološka ordinacija SIADENT u Rumi. Dr Ivana Marić. Besplatan prvi pregled, deca i odrasli, plaćanje na rate, dežurni stomatolog 24/7.">
+  <meta name="theme-color" content="#0B2E4A">
+  <script>
+    // Sakrij elemente koje GSAP animira tek kada je JS dostupan (bez treptanja)
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js');
+      setTimeout(function () { if (!window.gsap) document.documentElement.classList.remove('js'); }, 4000);
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.4/dist/lenis.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Preskoči na sadržaj</a>
+
+<!-- SVG sprite (Lucide-style ikonice) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-siren" viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1z"/><path d="M21 12h1M18.5 4.5 18 5M2 12h1M12 2v1M4.93 4.93l.71.71"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+    <symbol id="i-root" viewBox="0 0 24 24"><path d="M12 2v6M12 8c-3 0-5 2-5 5v3l-2 6M12 8c3 0 5 2 5 5v3l2 6M12 8v14"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></symbol>
+    <symbol id="i-tooth" viewBox="0 0 24 24"><path d="M12 5.5C10.5 4 8.5 3 6.5 3.5 3.5 4.3 3 7.6 3.8 10.5c.6 2 1 3.5 1.2 6 .2 2.5.8 4.5 2.3 4.5 1.8 0 1.8-3 2.3-5 .3-1.2 1.2-1.6 2.4-1.6s2.1.4 2.4 1.6c.5 2 .5 5 2.3 5 1.5 0 2.1-2 2.3-4.5.2-2.5.6-4 1.2-6 .8-2.9.3-6.2-2.7-7-2-.5-4 .5-5.5 2z"/></symbol>
+    <symbol id="i-pliers" viewBox="0 0 24 24"><path d="M9 3 7 10l2 2M15 3l2 7-2 2M9 12l-3 9M15 12l3 9"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  </defs>
+</svg>
+
+<!-- Traka za hitne slučajeve -->
+<div class="topbar">
+  <div class="container topbar__inner">
+    <span class="topbar__dot" aria-hidden="true"></span>
+    <p><strong>Hitan slučaj?</strong> Dežurni stomatolog dostupan je 24/7, uz prethodni poziv.</p>
+    <a href="tel:+381638433563" class="topbar__link">063 843 3563</a>
+  </div>
+</div>
+
+<!-- Navigacija -->
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a href="#pocetna" class="brand" aria-label="SIADENT, početna">
+      <span class="brand__mark"><svg><use href="#i-tooth"/></svg></span>
+      <span class="brand__text">
+        <span class="brand__name">SIADENT</span>
+        <span class="brand__sub">Dr Ivana Marić</span>
+      </span>
+    </a>
+    <nav class="nav__links" aria-label="Glavna navigacija">
+      <a href="#o-nama">O nama</a>
+      <a href="#usluge">Usluge</a>
+      <a href="#recenzije">Recenzije</a>
+      <a href="#radno-vreme">Radno vreme</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <div class="nav__actions">
+      <a href="tel:+381638433563" class="nav__phone"><svg><use href="#i-phone"/></svg>063 843 3563</a>
+      <a href="#zakazivanje" class="btn btn--primary btn--sm">Zakažite pregled</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Otvori meni" aria-expanded="false" aria-controls="mobileMenu">
+        <svg><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <nav aria-label="Mobilna navigacija">
+      <a href="#o-nama">O nama</a>
+      <a href="#usluge">Usluge</a>
+      <a href="#recenzije">Recenzije</a>
+      <a href="#radno-vreme">Radno vreme</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a href="tel:+381638433563" class="btn btn--primary btn--block"><svg><use href="#i-phone"/></svg>Pozovite 063 843 3563</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO (prema 21st.dev "Editorial Image Hero") -->
+  <section class="hero" id="pocetna">
+    <div class="hero__bg" aria-hidden="true">
+      <div class="blob blob--1"></div>
+      <div class="blob blob--2"></div>
+      <div class="grid-lines"></div>
+    </div>
+
+    <div class="container hero__copy">
+      <div class="hero__tagline" data-hero-item>
+        <span class="eyebrow"><span class="eyebrow__dot"></span>Stomatološka ordinacija · Ruma</span>
+        <p>Porodična stomatologija za decu i odrasle. Ordinaciju vodi dr Ivana Marić.</p>
+      </div>
+
+      <div class="hero__main">
+        <h1 class="hero__title" data-split>Zdrav osmeh počinje mirnim prvim pregledom.</h1>
+        <p class="hero__lead" data-hero-item>Prvi pregled je besplatan, plaćanje je moguće na rate, a za hitna stanja dežurni stomatolog je dostupan 24 sata dnevno.</p>
+        <div class="hero__ctas" data-hero-item>
+          <a href="#zakazivanje" class="btn btn--primary btn--lg magnetic">
+            Zakažite pregled
+            <span class="btn__icon"><svg><use href="#i-arrow"/></svg></span>
+          </a>
+          <a href="tel:+381638433563" class="btn btn--ghost btn--lg">
+            <svg><use href="#i-phone"/></svg>063 843 3563
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="hero__media" data-hero-media>
+        <div class="hero__media-inner" data-parallax>
+          <img src="slike/ordinacija.webp" alt="Stomatološka stolica u ordinaciji SIADENT u Rumi" class="hero__img" width="851" height="851" fetchpriority="high">
+          <div class="hero__shade" aria-hidden="true"></div>
+        </div>
+
+        <div class="float-card float-card--rating" data-float>
+          <div class="stars" aria-hidden="true">
+            <svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg>
+          </div>
+          <p><strong>5.0</strong> na Google-u</p>
+          <span>15 recenzija pacijenata</span>
+        </div>
+
+        <div class="float-card float-card--doc" data-float>
+          <span class="avatar" aria-hidden="true">IM</span>
+          <div>
+            <strong>Dr Ivana Marić</strong>
+            <span>Veljka Dugoševića 96</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prednosti -->
+  <section class="perks" aria-label="Prednosti ordinacije">
+    <div class="container perks__grid" data-stagger>
+      <div class="perk">
+        <span class="perk__icon"><svg><use href="#i-shield"/></svg></span>
+        <div><h3>Besplatan pregled</h3><p>Bez naknade za prvi pregled</p></div>
+      </div>
+      <div class="perk">
+        <span class="perk__icon"><svg><use href="#i-users"/></svg></span>
+        <div><h3>Deca i odrasli</h3><p>Porodična stomatologija</p></div>
+      </div>
+      <div class="perk">
+        <span class="perk__icon"><svg><use href="#i-card"/></svg></span>
+        <div><h3>Plaćanje na rate</h3><p>Mogućnost odloženog plaćanja</p></div>
+      </div>
+      <div class="perk">
+        <span class="perk__icon"><svg><use href="#i-siren"/></svg></span>
+        <div><h3>Dežurstvo 24/7</h3><p>Za hitna stanja, uz poziv</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- O nama -->
+  <section class="section about" id="o-nama">
+    <div class="container about__grid">
+      <div class="about__media" data-reveal-clip>
+        <!-- AI ilustracija (privremeno). Pre objavljivanja zameniti pravom fotografijom dr Ivane Marić. -->
+        <img src="slike/doktorka.webp" alt="Stomatološkinja u svetloplavoj uniformi u ordinaciji" class="about__img" width="1080" height="1440" loading="lazy">
+        <div class="about__badge">
+          <span class="about__badge-num" data-count="24">0</span><span class="about__badge-unit">/7</span>
+          <p>dežurni stomatolog za hitna stanja</p>
+        </div>
+      </div>
+
+      <div class="about__copy">
+        <span class="eyebrow" data-reveal>O ordinaciji</span>
+        <h2 class="h2" data-split>Briga o osmehu cele porodice, na jednom mestu.</h2>
+        <p class="lead" data-reveal>Ordinaciju SIADENT vodi dr Ivana Marić. Primamo decu i odrasle, a prvi pregled je besplatan. Za hitna stanja dežurni stomatolog je dostupan 24 sata dnevno, uz prethodni telefonski poziv.</p>
+
+        <ul class="info-list" data-stagger>
+          <li>
+            <span class="info-list__icon"><svg><use href="#i-pin"/></svg></span>
+            <div><small>Adresa</small><a href="https://www.google.com/maps/search/?api=1&query=Veljka%20Dugo%C5%A1evi%C4%87a%2096%2C%20Ruma" target="_blank" rel="noopener">Veljka Dugoševića 96, Ruma</a></div>
+          </li>
+          <li>
+            <span class="info-list__icon"><svg><use href="#i-phone"/></svg></span>
+            <div><small>Telefon</small><a href="tel:+381638433563">063 843 3563</a></div>
+          </li>
+          <li>
+            <span class="info-list__icon"><svg><use href="#i-mail"/></svg></span>
+            <div><small>E-mail</small><a href="mailto:stomatolog.ivana@gmail.com">stomatolog.ivana@gmail.com</a></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Usluge (prema 21st.dev "Bento Grid" sa spotlight efektom) -->
+  <section class="section services" id="usluge">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" data-reveal>Šta radimo</span>
+          <h2 class="h2" data-split>Stomatološke usluge</h2>
+        </div>
+        <p class="section-head__text" data-reveal>Pregled, dijagnostika i terapija za decu i odrasle. Zakazivanje za sve usluge ide telefonom, a prvi pregled je besplatan.</p>
+      </div>
+
+      <div class="bento" data-bento>
+        <article class="bento-card bento-card--wide">
+          <span class="bento-card__num">01</span>
+          <div class="bento-card__visual" aria-hidden="true">
+            <div class="scan">
+              <svg class="scan__tooth"><use href="#i-tooth"/></svg>
+              <span class="scan__line"></span>
+            </div>
+          </div>
+          <div class="bento-card__body">
+            <span class="bento-card__icon"><svg><use href="#i-search"/></svg></span>
+            <h3>Preventivni pregledi</h3>
+            <p>Redovna kontrola stanja zuba i desni radi ranog otkrivanja problema.</p>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <span class="bento-card__num">02</span>
+          <div class="bento-card__body">
+            <span class="bento-card__icon"><svg><use href="#i-leaf"/></svg></span>
+            <h3>Parodontologija</h3>
+            <p>Lečenje oboljenja desni i potpornog aparata zuba.</p>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <span class="bento-card__num">03</span>
+          <div class="bento-card__body">
+            <span class="bento-card__icon"><svg><use href="#i-wrench"/></svg></span>
+            <h3>Restaurativna stomatologija</h3>
+            <p>Sanacija karijesa i obnova oštećene strukture zuba.</p>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <span class="bento-card__num">04</span>
+          <div class="bento-card__body">
+            <span class="bento-card__icon"><svg><use href="#i-root"/></svg></span>
+            <h3>Endodoncija</h3>
+            <p>Lečenje kanala korena zuba kod oboljenja zubne pulpe.</p>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <span class="bento-card__num">05</span>
+          <div class="bento-card__body">
+            <span class="bento-card__icon"><svg><use href="#i-layers"/></svg></span>
+            <h3>Protetika</h3>
+            <p>Nadoknada izgubljenih zuba protetskim radovima.</p>
+          </div>
+        </article>
+
+        <article class="bento-card bento-card--tall bento-card--accent">
+          <span class="bento-card__num">06</span>
+          <div class="bento-card__visual" aria-hidden="true">
+            <div class="shade">
+              <span style="--c:#E9DFC9"></span><span style="--c:#F1EADB"></span><span style="--c:#F7F3EA"></span><span style="--c:#FCFAF5"></span><span style="--c:#FFFFFF"></span>
+            </div>
+          </div>
+          <div class="bento-card__body">
+            <span class="bento-card__icon"><svg><use href="#i-sparkle"/></svg></span>
+            <h3>Beljenje zuba</h3>
+            <p>Estetski postupak posvetljivanja boje zuba.</p>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <span class="bento-card__num">07</span>
+          <div class="bento-card__body">
+            <span class="bento-card__icon"><svg><use href="#i-pliers"/></svg></span>
+            <h3>Vađenje zuba</h3>
+            <p>Uklanjanje zuba koji se terapijom ne mogu sačuvati.</p>
+          </div>
+        </article>
+
+        <article class="bento-card bento-card--cta bento-card--wide">
+          <div class="bento-card__body">
+            <h3>Niste sigurni šta vam je potrebno?</h3>
+            <p>Dođite na besplatan pregled. Utvrdićemo stanje zuba i desni i zajedno dogovoriti dalji tok terapije.</p>
+            <a href="tel:+381638433563" class="btn btn--light">Pozovite 063 843 3563<span class="btn__icon"><svg><use href="#i-arrow-up-right"/></svg></span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zakazivanje: koraci (pinned na desktopu) -->
+  <section class="section steps" id="zakazivanje">
+    <div class="container steps__grid">
+      <div class="steps__intro">
+        <span class="eyebrow" data-reveal>Prvi korak</span>
+        <h2 class="h2" data-split>Besplatan pregled u tri koraka</h2>
+        <p class="lead" data-reveal>Pregled u ordinaciji SIADENT je besplatan. Na pregledu se utvrđuje stanje zuba i desni i dogovara dalji tok terapije.</p>
+        <div class="steps__ctas" data-reveal>
+          <a href="tel:+381638433563" class="btn btn--primary btn--lg"><svg><use href="#i-phone"/></svg>Zakažite pregled</a>
+          <a href="mailto:stomatolog.ivana@gmail.com" class="btn btn--ghost btn--lg"><svg><use href="#i-mail"/></svg>Pošaljite e-mail</a>
+        </div>
+        <p class="note" data-reveal>Radnim danima i subotom, u okviru radnog vremena.</p>
+      </div>
+
+      <ol class="steps__list">
+        <li class="step" data-step>
+          <span class="step__num">01</span>
+          <div>
+            <h3>Pozovite ordinaciju</h3>
+            <p>Termin se zakazuje telefonom na 063 843 3563, u vreme koje vam odgovara.</p>
+          </div>
+        </li>
+        <li class="step" data-step>
+          <span class="step__num">02</span>
+          <div>
+            <h3>Besplatan pregled</h3>
+            <p>Dr Marić pregleda stanje zuba i desni, bez ikakve naknade za prvi pregled.</p>
+          </div>
+        </li>
+        <li class="step" data-step>
+          <span class="step__num">03</span>
+          <div>
+            <h3>Plan terapije</h3>
+            <p>Zajedno dogovarate dalji tok lečenja i način plaćanja, uz mogućnost plaćanja na rate.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Hitna stanja + rate -->
+  <section class="section emergency">
+    <div class="container emergency__grid">
+      <div class="emergency__card" data-reveal-scale>
+        <div class="emergency__glow" aria-hidden="true"></div>
+        <span class="pill pill--alert"><span class="pulse" aria-hidden="true"></span>Hitna stanja · 24/7</span>
+        <h2 class="h2 h2--light">Hitno stomatološko stanje?</h2>
+        <p>Dežurni stomatolog dostupan je 24/7 za hitne slučajeve. Za hitna stanja potrebno je prvo pozvati ordinaciju. Redovni pregledi obavljaju se u okviru radnog vremena.</p>
+        <a href="tel:+381638433563" class="emergency__phone">
+          <small>Za hitna stanja pozovite</small>
+          <span>063 843 3563</span>
+        </a>
+        <a href="tel:+381638433563" class="btn btn--light btn--lg"><svg><use href="#i-phone"/></svg>Pozovite odmah</a>
+      </div>
+
+      <div class="installments" data-reveal-scale>
+        <span class="installments__icon"><svg><use href="#i-card"/></svg></span>
+        <h2 class="h3">Plaćanje na rate</h2>
+        <p>U ordinaciji SIADENT postoji mogućnost plaćanja stomatoloških usluga na rate. Za detalje o mogućnostima plaćanja kontaktirajte ordinaciju.</p>
+        <ul class="checks">
+          <li><svg><use href="#i-check"/></svg>Odloženo plaćanje</li>
+          <li><svg><use href="#i-check"/></svg>Dogovor pre početka terapije</li>
+          <li><svg><use href="#i-check"/></svg>Bez skrivenih troškova pregleda</li>
+        </ul>
+        <a href="tel:+381638433563" class="link-arrow">Pozovite ordinaciju<svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recenzije (prema 21st.dev "Testimonials Marquee") -->
+  <section class="section reviews" id="recenzije">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow" data-reveal>Google recenzije</span>
+        <h2 class="h2" data-split>Iskustva pacijenata</h2>
+        <div class="rating-big" data-reveal>
+          <span class="rating-big__num">5.0</span>
+          <div>
+            <div class="stars stars--lg" aria-label="Ocena 5 od 5">
+              <svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg>
+            </div>
+            <span>15 recenzija na Google-u</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="marquee" data-marquee aria-label="Recenzije pacijenata">
+      <div class="marquee__row" data-dir="-1">
+        <div class="marquee__track">
+          <figure class="review"><div class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>„Odličan stomatolog, sve preporuke. Strpljiva, ljubazna i što je najvažnije, odlično radi.”</blockquote><figcaption><span class="review__g">G</span>Google recenzija</figcaption></figure>
+          <figure class="review"><div class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>„Profesionalna i prijatna, svaka preporuka.”</blockquote><figcaption><span class="review__g">G</span>Google recenzija</figcaption></figure>
+          <figure class="review"><div class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>„Sve pohvale za ordinaciju. Rad sa decom savršen.”</blockquote><figcaption><span class="review__g">G</span>Google recenzija</figcaption></figure>
+          <figure class="review"><div class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>„Divna i prijatna mlada osoba, profesionalna, a u isto vreme pažljiva i nežna prema pacijentu! Zaista sve preporuke 👍”</blockquote><figcaption><span class="review__g">G</span>Google recenzija</figcaption></figure>
+          <figure class="review"><div class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>„Veoma fina i ljubazna, zadovoljna sam uslugom. Sve preporuke.”</blockquote><figcaption><span class="review__g">G</span>Google recenzija</figcaption></figure>
+          <figure class="review"><div class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><blockquote>„Najbolja i najljubaznija zubarka!”</blockquote><figcaption><span class="review__g">G</span>Google recenzija</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Radno vreme -->
+  <section class="section hours" id="radno-vreme">
+    <div class="container hours__grid">
+      <div>
+        <span class="eyebrow" data-reveal>Kada radimo</span>
+        <h2 class="h2" data-split>Radno vreme</h2>
+        <div class="status" id="openStatus" data-reveal>
+          <span class="status__dot"></span><span class="status__text">Proveravam...</span>
+        </div>
+        <p class="lead" data-reveal>Za nedelju kontaktirajte ordinaciju telefonom.</p>
+        <div class="after-hours" data-reveal>
+          <svg><use href="#i-clock"/></svg>
+          <div>
+            <h3>Izvan radnog vremena</h3>
+            <p>Dežurni stomatolog dostupan je 24/7 za hitne slučajeve. Za hitno stanje najpre pozovite <a href="tel:+381638433563">063 843 3563</a>.</p>
+          </div>
+        </div>
+      </div>
+
+      <ul class="schedule" id="schedule" data-stagger>
+        <li data-day="1"><span>Ponedeljak</span><span class="schedule__line"></span><time>13:00 do 20:00</time></li>
+        <li data-day="2"><span>Utorak</span><span class="schedule__line"></span><time>09:00 do 16:00</time></li>
+        <li data-day="3"><span>Sreda</span><span class="schedule__line"></span><time>13:00 do 20:00</time></li>
+        <li data-day="4"><span>Četvrtak</span><span class="schedule__line"></span><time>13:00 do 20:00</time></li>
+        <li data-day="5"><span>Petak</span><span class="schedule__line"></span><time>09:00 do 16:00</time></li>
+        <li data-day="6"><span>Subota</span><span class="schedule__line"></span><time>09:00 do 14:00</time></li>
+        <li data-day="0" class="is-closed"><span>Nedelja</span><span class="schedule__line"></span><time>Pozovite telefonom</time></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Kontakt -->
+  <section class="section contact" id="kontakt">
+    <div class="container">
+      <div class="contact__card" data-reveal-scale>
+        <div class="contact__copy">
+          <span class="eyebrow eyebrow--light">Kontakt</span>
+          <h2 class="h2 h2--light">Kontaktirajte SIADENT</h2>
+          <p>Stomatološka ordinacija SIADENT · dr Ivana Marić</p>
+
+          <div class="contact__items">
+            <a class="contact__item" href="https://www.google.com/maps/search/?api=1&query=Veljka%20Dugo%C5%A1evi%C4%87a%2096%2C%20Ruma" target="_blank" rel="noopener">
+              <svg><use href="#i-pin"/></svg><div><small>Adresa</small>Veljka Dugoševića 96, Ruma</div>
+            </a>
+            <a class="contact__item" href="tel:+381638433563">
+              <svg><use href="#i-phone"/></svg><div><small>Telefon</small>063 843 3563</div>
+            </a>
+            <a class="contact__item" href="mailto:stomatolog.ivana@gmail.com">
+              <svg><use href="#i-mail"/></svg><div><small>E-mail</small>stomatolog.ivana@gmail.com</div>
+            </a>
+          </div>
+
+          <div class="contact__ctas">
+            <a href="tel:+381638433563" class="btn btn--light btn--lg"><svg><use href="#i-phone"/></svg>Pozovite ordinaciju</a>
+            <a href="mailto:stomatolog.ivana@gmail.com" class="btn btn--outline-light btn--lg"><svg><use href="#i-mail"/></svg>Pošaljite e-mail</a>
+          </div>
+
+          <div class="socials">
+            <a href="https://www.instagram.com/stomatolog_ivana_siadent/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
+            <a href="https://www.facebook.com/profile.php?id=61565750669671" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-facebook"/></svg></a>
+          </div>
+        </div>
+
+        <div class="contact__map">
+          <iframe title="Mapa: Veljka Dugoševića 96, Ruma" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Veljka%20Dugo%C5%A1evi%C4%87a%2096%2C%20Ruma&output=embed"></iframe>
+          <a class="contact__map-link" href="https://www.google.com/maps/search/?api=1&query=Veljka%20Dugo%C5%A1evi%C4%87a%2096%2C%20Ruma" target="_blank" rel="noopener">Prikaži lokaciju<svg><use href="#i-arrow-up-right"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <span class="footer__word" aria-hidden="true">SIADENT</span>
+    </div>
+    <div class="footer__row">
+      <p>© <span id="year">2026</span> SIADENT · Stomatološka ordinacija, Ruma</p>
+      <nav aria-label="Footer navigacija">
+        <a href="#usluge">Usluge</a>
+        <a href="#radno-vreme">Radno vreme</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<!-- Plutajuće dugme za poziv (mobilni) -->
+<a href="tel:+381638433563" class="call-fab" aria-label="Pozovite ordinaciju"><svg><use href="#i-phone"/></svg></a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
